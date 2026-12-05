@@ -30,6 +30,12 @@ jobs:
       - name: 📦 Parse recepten-bron.html naar recepten.json
         run: node parse.js
 
+      - name: Scraper uitvoeren (Engels)
+        run: node index.js en
+
+      - name: 📦 Parse recepten-bron-en.html naar recepten-en.json
+        run: node parse.js en
+
       - name: Git instellen
         run: |
           git config --global user.name "GitHub Actions"
@@ -37,6 +43,6 @@ jobs:
 
       - name: Commit en push wijzigingen
         run: |
-          git add public/recepten-bron.html public/recepten.json
+          git add public/recepten-bron.html public/recepten.json public/recepten-bron-en.html public/recepten-en.json
           git commit -m "✅ Dagelijkse update: recepten" || echo "Geen wijzigingen"
           git push

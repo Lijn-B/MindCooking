@@ -1,6 +1,11 @@
 const puppeteer = require("puppeteer");
 const fs = require("fs");
 
+// Taal: node index.js        -> nl-BE, public/recepten-bron.html
+//       node index.js en     -> en,    public/recepten-bron-en.html
+const taal = process.argv[2] || "nl-BE";
+const achtervoegsel = taal === "nl-BE" ? "" : "-" + taal;
+
 (async () => {
   const browser = await puppeteer.launch({
     headless: true,
@@ -15,7 +20,7 @@ const fs = require("fs");
 
   await page.setViewport({ width: 1280, height: 2000 });
 
-  await page.goto("https://cookidoo.be/foundation/nl-BE", {
+  await page.goto(`https://cookidoo.be/foundation/${taal}`, {
     waitUntil: "networkidle2",
     timeout: 0
   });
@@ -39,7 +44,7 @@ const fs = require("fs");
 
   // Schrijf volledige HTML naar bestand
   fs.mkdirSync("public", { recursive: true });
-  fs.writeFileSync("public/recepten-bron.html", await page.content());
+  fs.writeFileSync(`public/recepten-bron${achtervoegsel}.html`, await page.content());
 
   await browser.close();
 })();
